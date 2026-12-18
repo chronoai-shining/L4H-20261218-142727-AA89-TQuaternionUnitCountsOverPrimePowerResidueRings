@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-142727-AA89-TQuaternionUnitCountsOverPrimePowerResidueRings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b",
+      "source": {
+        "revision": "251b494e5e0c0679085f65b11151ab296c259225",
+        "path": "README.md",
+        "sha256": "99032065caaa425b77dfc41c4d29cdbfc8e4be0820c2fca83eed829c52eb03d0",
+        "authors": [
+          "A. Telveenus"
+        ],
+        "locator": "arXiv 2608.09136v2, Section 2, printed page 3, Conjecture 9. The definition of the T-quaternion ring and its unit criterion appear immediately before Proposition 7 on the same page.",
+        "prior_credit": "A. Telveenus posed Conjecture 9 and gave the unit criterion for T-quaternion rings in Section 2.\nA. Telveenus 在第 2 节提出猜想 9，并给出 T-四元数环的单位元判据。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be any prime, including $2$ and $3$, and let $e>0$ be an integer. Conjecture 9 asserts that\n\n$$\n\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.\n$$",
+          "title": "Unit counts in T-quaternion rings over prime-power residue rings",
+          "value": "A formalization makes the unit-count scaling precise for every prime, including two and three, where the quadratic polynomial defining the ring has a repeated root over the residue field."
+        },
+        "zh": {
+          "statement": "设 $p$ 为任意素数，包括 $2$ 和 $3$，并设 $e$ 为正整数。猜想 9 断言\n\n$$\n\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.\n$$",
+          "title": "素数幂模数下的 T-四元数环单位元计数",
+          "value": "形式化把单位元计数的放大倍数精确到每个素数，也涵盖素数二和三，此时定义该环的二次多项式在剩余域中有重根。"
+        }
+      }
+    }
+  }
 }

@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b",
       "source": {
-        "revision": "251b494e5e0c0679085f65b11151ab296c259225",
+        "revision": "29fa5586b7992736bff2fb07997c5cfc298c4057",
         "path": "README.md",
-        "sha256": "99032065caaa425b77dfc41c4d29cdbfc8e4be0820c2fca83eed829c52eb03d0",
+        "sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
         "authors": [
           "A. Telveenus"
         ],

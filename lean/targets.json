@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b",
-      "source": {
-        "revision": "29fa5586b7992736bff2fb07997c5cfc298c4057",
-        "path": "README.md",
-        "sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
-        "authors": [
-          "A. Telveenus"
-        ],
-        "locator": "arXiv 2608.09136v2, Section 2, printed page 3, Conjecture 9. The definition of the T-quaternion ring and its unit criterion appear immediately before Proposition 7 on the same page.",
-        "prior_credit": "A. Telveenus posed Conjecture 9 and gave the unit criterion for T-quaternion rings in Section 2.\nA. Telveenus 在第 2 节提出猜想 9，并给出 T-四元数环的单位元判据。"
-      },
       "reading": {
         "en": {
           "statement": "Let $p$ be any prime, including $2$ and $3$, and let $e>0$ be an integer. Conjecture 9 asserts that\n\n$$\n\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.\n$$",
@@ -35,7 +23,43 @@
           "title": "素数幂模数下的 T-四元数环单位元计数",
           "value": "形式化把单位元计数的放大倍数精确到每个素数，也涵盖素数二和三，此时定义该环的二次多项式在剩余域中有重根。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At exponent one the factor is one and the two moduli coincide. Over the residue field of characteristic two the generator polynomial has a repeated root at one and there are two units. Over the residue field of characteristic three the generator polynomial has a repeated root at zero and there are six units. These checks follow from the original norm criterion and justify retaining both primes. Positive higher exponents are admitted at every prime. The printed square-root branch of Theorem 8 cannot be used without qualification for the two repeated-root prime fields.",
+        "correspondence": {
+          "conclusion": "The natural cardinality of the first unit group equals the prime-modulus unit cardinality multiplied by p to the power twice the predecessor of e. Both bilingual statements reproduce this same equality.",
+          "correspondence": "The coordinate map from the quadratic algebra to the quaternion subring sends a pair to its scalar coordinate plus its imaginary coordinate times the sum of the three quaternion generators. The quaternion relations cancel the cross terms, giving square negative three. Equality of quaternion coordinates gives injectivity and the defining form gives surjectivity. The product formula and unit agree, giving an isomorphism that induces bijections of true units over either base. The norm criterion follows from conjugation and multiplicativity. These identifications yield the same equality at each p and e in both directions.",
+          "definitions": "The ring consists of the scalar and common imaginary coordinate in the quaternion ring. The common imaginary generator has square negative three. Mathlib's QuadraticAlgebra (ZMod n) (-3) 0 is the corresponding two-coordinate algebra. Its unit group is the ordinary group of invertible elements, corresponding to elements whose scalar norm is invertible.",
+          "hypotheses": "An arbitrary prime p (including two and three) and positive integer e. The two base rings are the integers modulo the e-th power of p and modulo p. The Lean natural-number quantifiers and premises give precisely this domain.",
+          "reviewer": "site-review-nN4HhUH1m9W9-_FTtSMTnBDHbqh1J_K3yaEvSbJWKUQ",
+          "scope": "The entire unrestricted Conjecture 9 is registered as one closed proposition. Its truth or falsity is the question to settle. Theorem 10 assumes the conjecture. The nearby Theorem 8 prime-modulus count formulas are not used to define either group, which preserves the repeated-root cases.",
+          "source_statement": "A. Telveenus, Permutation Polynomials over the Integers Modulo n and T-quaternion Rings, arXiv:2608.09136v2, dated 11 August 2026, Section 2, printed page 3, Conjecture 9. The preceding paragraph gives the ring and unit criterion. The sentence after the conjecture makes Theorem 10 conditional on it."
+        },
+        "dependencies": "The fixed arXiv version supplies the quaternion relations on page 2 and the ring definition, unit criterion, Conjecture 9 and conditional Theorem 10 on page 3. The frozen Lean target imports Mathlib and uses only its natural-number primitives, ZMod, QuadraticAlgebra, Units and Nat.card for the proposition. The review establishes mathematical correspondence at source level. No fixed upstream solution has been supplied.",
+        "domains": "The target uses natural numbers for p and e because the source requires an ordinary prime and positive integer exponent. Both residue rings have positive modulus and are finite. The quadratic algebra has exactly two coordinates over its base, and the Units type has the same cardinality as the invertible elements of that algebra. Nat.card on each of these finite types denotes its actual finite cardinality.",
+        "evidence": {
+          "audit_sha256": "05e16c1704f0fb227ebfe332e11517498a3fbb9c6862833106374330aba5c70b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "400272702c4949d2aec9309260181b9d079f105bbf15064ffe4e099dbf40b2d1"
+        },
+        "nonvacuity": "There exist admissible primes, and every prime admits each positive exponent. Each relevant modulus has at least two residue classes. Its two-coordinate algebra contains a multiplicative identity, hence its unit group has positive finite cardinality. The antecedents never impose a condition excluding the repeated-root cases.",
+        "preparer": "site-publication-29fa5586b7992736bff2fb07997c5cfc298c4057",
+        "reviewer": "site-review-nN4HhUH1m9W9-_FTtSMTnBDHbqh1J_K3yaEvSbJWKUQ",
+        "source_sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
+        "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b"
+      },
+      "source": {
+        "authors": [
+          "A. Telveenus"
+        ],
+        "locator": "arXiv 2608.09136v2, Section 2, printed page 3, Conjecture 9. The definition of the T-quaternion ring and its unit criterion appear immediately before Proposition 7 on the same page.",
+        "path": "README.md",
+        "prior_credit": "A. Telveenus posed Conjecture 9 and gave the unit criterion for T-quaternion rings in Section 2.\nA. Telveenus 在第 2 节提出猜想 9，并给出 T-四元数环的单位元判据。",
+        "revision": "29fa5586b7992736bff2fb07997c5cfc298c4057",
+        "sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf"
+      },
+      "state": "ready",
+      "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b"
     }
   }
 }

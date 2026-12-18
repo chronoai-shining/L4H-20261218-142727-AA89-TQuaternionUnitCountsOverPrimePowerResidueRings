@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any prime, including $2$ and $3$, and let $e>0$ be an integer.",
+      "id": "prime-and-positive-exponent",
+      "lean_fragment": "  ∀ (p e : ℕ), Nat.Prime p → 0 < e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a commutative ring $R$ with identity, the T-quaternion ring is the subring $S_R=\\{w+a(i+j+k):w,a\\in R\\}$ of the Hamilton quaternion ring over $R$.",
+      "id": "t-quaternion-ring",
+      "lean_fragment": "abbrev TelveenusTQuaternionRing (n : ℕ) : Type :=\n  QuadraticAlgebra (ZMod n) (-3) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $u=i+j+k$, its elements have unique coordinates $w,a$ and multiply using $u^2=-3$.",
+      "id": "unique-coordinates-and-product",
+      "lean_fragment": "/-- The T-quaternion generator represents i + j + k and has square -3. -/\nabbrev TelveenusTQuaternionRing (n : ℕ) : Type :=\n  QuadraticAlgebra (ZMod n) (-3) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $U(S_R)$ for the group of units of $S_R$. An element $w+a(i+j+k)$ is a unit of $S_R$ precisely when $w^2+3a^2\\in R^\\times$.",
+      "id": "unit-group-and-norm-criterion",
+      "lean_fragment": "    Nat.card (Units (TelveenusTQuaternionRing (p ^ e))) =\n      p ^ (2 * (e - 1)) * Nat.card (Units (TelveenusTQuaternionRing p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right|",
+      "id": "prime-power-unit-count",
+      "lean_fragment": "Nat.card (Units (TelveenusTQuaternionRing (p ^ e)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|",
+      "id": "prime-unit-count",
+      "lean_fragment": "Nat.card (Units (TelveenusTQuaternionRing p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.",
+      "id": "exact-scaling-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p e : ℕ), Nat.Prime p → 0 < e →\n    Nat.card (Units (TelveenusTQuaternionRing (p ^ e))) =\n      p ^ (2 * (e - 1)) * Nat.card (Units (TelveenusTQuaternionRing p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29fa5586b7992736bff2fb07997c5cfc298c4057",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition represents the T-quaternion ring by a quadratic algebra with two scalar coordinates. It expresses the exact equality using the actual unit groups over both residue rings, for every prime and every positive exponent. It provides a precise target for a future proof or disproof.",
+      "credit": "A. Telveenus posed Conjecture 9 and gave the norm criterion for units in Section 2 of the second arXiv version of Permutation Polynomials over the Integers Modulo n and T-quaternion Rings, dated 11 August 2026. Theorem 10 is stated conditional on the conjecture.",
+      "motivation": "Telveenus seeks to reduce the count of invertible elements in a T-quaternion ring over a prime-power residue ring to the count over its prime residue field. The question is especially worth stating uniformly because the defining quadratic polynomial has a repeated root over the residue fields of characteristic two and three.",
+      "statement": "Let $p$ be any prime, including $2$ and $3$, and let $e>0$ be an integer. Conjecture 9 asserts that\n\n$$\n\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.\n$$",
+      "title": "Unit counts in T-quaternion rings over prime-power residue rings"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题通过具有两个标量坐标的二次代数表示 T-四元数环，对每个素数和每个正整数指数，以两个剩余类环上真实的单位群表达精确的计数等式，为以后证明或否证该猜想提供明确目标。",
+      "credit": "A. Telveenus 在二〇二六年八月十一日的 arXiv 第二版论文《整数模 n 的剩余类环和 T-四元数环上的置换多项式》第 2 节提出猜想 9，并给出了单位元的范数判据。定理 10 以该猜想成立为前提。",
+      "motivation": "Telveenus 希望把素数幂剩余类环上的 T-四元数环的可逆元素计数归约为相应素数剩余域上的计数。定义该环的二次多项式在特征二和三的剩余域上具有重根，因此统一涵盖这些素数的命题尤为重要。",
+      "statement": "设 $p$ 为任意素数，包括 $2$ 和 $3$，并设 $e$ 为正整数。猜想 9 断言\n\n$$\n\\left|U(S_{\\mathbb{Z}/p^e\\mathbb{Z}})\\right| = p^{2(e-1)}\\left|U(S_{\\mathbb{Z}/p\\mathbb{Z}})\\right|.\n$$",
+      "title": "素数幂模数下的 T-四元数环单位元计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-142727-AA89-TQuaternionUnitCountsOverPrimePowerResidueRings",
+  "review_scope": {
+    "boundary_cases": "At exponent one the factor is one and the two moduli coincide. Over the residue field of characteristic two the generator polynomial has a repeated root at one and there are two units. Over the residue field of characteristic three the generator polynomial has a repeated root at zero and there are six units. These checks follow from the original norm criterion and justify retaining both primes. Positive higher exponents are admitted at every prime. The printed square-root branch of Theorem 8 cannot be used without qualification for the two repeated-root prime fields.",
+    "correspondence": {
+      "conclusion": "The natural cardinality of the first unit group equals the prime-modulus unit cardinality multiplied by p to the power twice the predecessor of e. Both bilingual statements reproduce this same equality.",
+      "correspondence": "The coordinate map from the quadratic algebra to the quaternion subring sends a pair to its scalar coordinate plus its imaginary coordinate times the sum of the three quaternion generators. The quaternion relations cancel the cross terms, giving square negative three. Equality of quaternion coordinates gives injectivity and the defining form gives surjectivity. The product formula and unit agree, giving an isomorphism that induces bijections of true units over either base. The norm criterion follows from conjugation and multiplicativity. These identifications yield the same equality at each p and e in both directions.",
+      "definitions": "The ring consists of the scalar and common imaginary coordinate in the quaternion ring. The common imaginary generator has square negative three. Mathlib's QuadraticAlgebra (ZMod n) (-3) 0 is the corresponding two-coordinate algebra. Its unit group is the ordinary group of invertible elements, corresponding to elements whose scalar norm is invertible.",
+      "hypotheses": "An arbitrary prime p (including two and three) and positive integer e. The two base rings are the integers modulo the e-th power of p and modulo p. The Lean natural-number quantifiers and premises give precisely this domain.",
+      "reviewer": "site-review-nN4HhUH1m9W9-_FTtSMTnBDHbqh1J_K3yaEvSbJWKUQ",
+      "scope": "The entire unrestricted Conjecture 9 is registered as one closed proposition. Its truth or falsity is the question to settle. Theorem 10 assumes the conjecture. The nearby Theorem 8 prime-modulus count formulas are not used to define either group, which preserves the repeated-root cases.",
+      "source_statement": "A. Telveenus, Permutation Polynomials over the Integers Modulo n and T-quaternion Rings, arXiv:2608.09136v2, dated 11 August 2026, Section 2, printed page 3, Conjecture 9. The preceding paragraph gives the ring and unit criterion. The sentence after the conjecture makes Theorem 10 conditional on it."
+    },
+    "dependencies": "The fixed arXiv version supplies the quaternion relations on page 2 and the ring definition, unit criterion, Conjecture 9 and conditional Theorem 10 on page 3. The frozen Lean target imports Mathlib and uses only its natural-number primitives, ZMod, QuadraticAlgebra, Units and Nat.card for the proposition. The review establishes mathematical correspondence at source level. No fixed upstream solution has been supplied.",
+    "domains": "The target uses natural numbers for p and e because the source requires an ordinary prime and positive integer exponent. Both residue rings have positive modulus and are finite. The quadratic algebra has exactly two coordinates over its base, and the Units type has the same cardinality as the invertible elements of that algebra. Nat.card on each of these finite types denotes its actual finite cardinality.",
+    "nonvacuity": "There exist admissible primes, and every prime admits each positive exponent. Each relevant modulus has at least two residue classes. Its two-coordinate algebra contains a multiplicative identity, hence its unit group has positive finite cardinality. The antecedents never impose a condition excluding the repeated-root cases.",
+    "preparer": "site-publication-29fa5586b7992736bff2fb07997c5cfc298c4057",
+    "reviewer": "site-review-nN4HhUH1m9W9-_FTtSMTnBDHbqh1J_K3yaEvSbJWKUQ",
+    "source_sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
+    "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Telveenus"
+    ],
+    "locator": "arXiv 2608.09136v2, Section 2, printed page 3, Conjecture 9. The definition of the T-quaternion ring and its unit criterion appear immediately before Proposition 7 on the same page.",
+    "path": "README.md",
+    "prior_credit": "A. Telveenus posed Conjecture 9 and gave the unit criterion for T-quaternion rings in Section 2.\nA. Telveenus 在第 2 节提出猜想 9，并给出 T-四元数环的单位元判据。",
+    "revision": "29fa5586b7992736bff2fb07997c5cfc298c4057",
+    "sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf"
+  },
+  "source_digest": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
+  "sources": {
+    "README.md": {
+      "sha256": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The T-quaternion generator represents i + j + k and has square -3. -/\nabbrev TelveenusTQuaternionRing (n : ℕ) : Type :=\n  QuadraticAlgebra (ZMod n) (-3) 0\n\n/-- Telveenus, arXiv:2608.09136v2, Conjecture 9, printed page 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p e : ℕ), Nat.Prime p → 0 < e →\n    Nat.card (Units (TelveenusTQuaternionRing (p ^ e))) =\n      p ^ (2 * (e - 1)) * Nat.card (Units (TelveenusTQuaternionRing p))\n",
+    "state": "preparing",
+    "target_digest": "bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b"
+  },
+  "target_id": "proposition"
+}

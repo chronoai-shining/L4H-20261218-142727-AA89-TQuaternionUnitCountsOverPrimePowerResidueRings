@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Prime two and prime three are included, as is exponent one. Nonprime moduli as bases and exponent zero are outside the stated domain.",
+      "clause": "prime-and-positive-exponent",
+      "conclusion": "The implication asks for the unit-count equality at every prime and every positive exponent, as required by Conjecture 9.",
+      "definitions": "Nat.Prime expresses ordinary natural-number primality, and 0 < e expresses the positive-integer exponent.",
+      "dependencies": "The statement of Conjecture 9, printed page 3, and the ordinary natural-number predicates from Mathlib.",
+      "hypotheses": "There is no condition that p exceed three, that e exceed one, or that negative three have a square root modulo p.",
+      "nonvacuity": "For example, p equal to two with e equal to one satisfies both hypotheses. In general every prime allows every positive natural-number exponent.",
+      "quantifiers": "The proposition universally quantifies over natural numbers p and e. Each pair is subject only to primality of p and positivity of e. The positive integers in the source are exactly represented by positive natural numbers.",
+      "scope_and_credit": "A. Telveenus states this unrestricted prime-power conjecture. The English and Chinese texts make the two small primes explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction is valid in characteristic two and three, and in the residue rings modulo their powers. It imposes neither the field condition nor an invertibility requirement on two or three.",
+      "clause": "t-quaternion-ring",
+      "conclusion": "Every pair of residue coordinates maps to exactly one element of the paper's T-quaternion ring and every element is obtained. The coordinate identification preserves addition, multiplication and identity.",
+      "definitions": "ZMod n denotes the integer ring modulo n. QuadraticAlgebra over this base with parameters negative three and zero is the two-coordinate unital algebra with generator satisfying its square equal to negative three. Mapping the generator to i plus j plus k identifies the two-coordinate algebra with the given quaternion subring.",
+      "dependencies": "Section 2 on pages 2–3 defines the quaternion ring and the T-quaternion subring. The quaternion generator rules are given on page 2. The target uses Mathlib's ZMod and QuadraticAlgebra.",
+      "hypotheses": "The ambient quaternion coordinates are over the same commutative unital base. For each target modulus the residue ring is commutative and unital. The identification uses the quaternion relations over that base.",
+      "nonvacuity": "The coordinates zero and zero give the additive identity, and one and zero give the multiplicative identity. Each relevant modulus n is at least two and the carrier has n squared coordinate pairs.",
+      "quantifiers": "The paper describes the construction over any commutative unital base ring. The target uses the specialization over the integer residue ring for each modulus in the conjecture.",
+      "scope_and_credit": "The construction is Telveenus's T-quaternion ring from the paragraph immediately before Proposition 7. The target represents this ring by its two scalar coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p equal to two the reduced generator polynomial is a square with root one. At p equal to three it is a square with root zero. Neither case loses the two coordinates.",
+      "clause": "unique-coordinates-and-product",
+      "conclusion": "The resulting product agrees with the QuadraticAlgebra product when the scalar parameter is negative three and the generator coefficient parameter is zero. The coordinate bijection is a unital ring isomorphism.",
+      "definitions": "The standard quaternion coordinate tuple of the subring element is (w,a,a,a), so the scalar and common imaginary coordinates are unique. The three generator squares sum to negative three and each pair of cross terms cancels using the Hamilton relations. For pairs (w,a) and (v,b) the product has scalar coordinate wv minus 3ab and generator coordinate wb plus av.",
+      "dependencies": "The quaternion multiplication rules on page 2, the subring definition on page 3, and the Mathlib quadratic algebra parameter convention.",
+      "hypotheses": "The base ring is commutative and the generator relations are the Hamilton relations over it. The cancellation uses additive inverses and holds without dividing by two.",
+      "nonvacuity": "The scalar element one and the generator are represented by distinct coordinate pairs over the moduli at issue. Products and sums are defined for the entire carrier.",
+      "quantifiers": "The coordinate description and the product law apply to every element and every pair of elements of the ring, over both residue moduli.",
+      "scope_and_credit": "The coordinate calculation identifies the ring used by the source with the actual ring type in the formalization. It supplies no additional restriction on the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Over the prime field modulo two, the criterion is that the sum of the coordinates be nonzero, which gives two units. Over the prime field modulo three, the criterion is that the scalar coordinate be nonzero, which gives six units.",
+      "clause": "unit-group-and-norm-criterion",
+      "conclusion": "Under the ring isomorphism, units in the Lean type correspond bijectively to exactly the elements selected by the paper's unit criterion. Inverses are unique, so carrying inverse data in Units does not change the count.",
+      "definitions": "Conjugating w plus a times the generator changes the latter coordinate to its additive inverse. The product with the conjugate is the scalar norm w squared plus three times a squared. This norm is multiplicative because the ring is commutative and conjugation preserves products. If the norm is invertible, multiplying the conjugate by its scalar inverse gives an inverse in the same ring. If an element is invertible, multiplicativity and the norm of one imply that its scalar norm is invertible.",
+      "dependencies": "The norm and unit criterion immediately before Proposition 7 on printed page 3, the two-coordinate ring isomorphism, and Mathlib's Units construction.",
+      "hypotheses": "The base ring is commutative and unital. The norm and inverse argument uses the generator-square relation established for the quadratic algebra.",
+      "nonvacuity": "The multiplicative identity is present in both unit groups for every allowed prime and exponent. The small-prime examples also show directly that these are genuine unit groups.",
+      "quantifiers": "The unit criterion applies to every element of each of the two T-quaternion rings. Units of the carrier denotes the multiplicatively invertible elements equipped with their inverses.",
+      "scope_and_credit": "The criterion is due to A. Telveenus in Section 2. The target counts the actual unit groups and requires no prime-field count formula from Theorem 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one yields the prime residue ring itself. Higher powers of the primes two and three still give finite residue rings and retain all invertible elements.",
+      "clause": "prime-power-unit-count",
+      "conclusion": "The group isomorphism induced by the coordinate ring isomorphism identifies this cardinality with the entire left-hand side of Conjecture 9.",
+      "definitions": "TelveenusTQuaternionRing applied to p ^ e uses ZMod of that natural-number modulus. Its two coordinates lie in that residue ring. Units is its unit group and Nat.card is its natural-number cardinality.",
+      "dependencies": "Conjecture 9, the page 3 ring definition, the isomorphism of the rings and the finiteness of positive-modulus ZMod and two-coordinate quadratic algebras.",
+      "hypotheses": "Primality implies p is at least two, and the exponent is positive. Therefore p to the power e is positive and the residue ring, its quadratic algebra and its group of units are finite.",
+      "nonvacuity": "The prime-power residue ring has p to the power e residue classes. Its T-quaternion ring has the square of that number of coordinate pairs, and its unit subgroup contains the identity. Thus the cardinality has its ordinary finite counting meaning.",
+      "quantifiers": "For each admitted p and e the left-hand side counts all units over the modulus p to the power e.",
+      "scope_and_credit": "This is Telveenus's prime-power unit group, the quantity the conjecture seeks to compute.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime-modulus unit counts are two at p equal to two and six at p equal to three by the actual norm criterion. These repeated-root cases are retained. The printed two-branch formula in Theorem 8 would give one and four respectively if its square-root branch were applied there.",
+      "clause": "prime-unit-count",
+      "conclusion": "The ring isomorphism induces a unit-group bijection of this Lean type with the prime-modulus group appearing in Conjecture 9.",
+      "definitions": "TelveenusTQuaternionRing applied to p uses ZMod p as the base. The count is the natural cardinality of Units of the resulting quadratic algebra, with the same scalar and generator parameters as the prime-power ring.",
+      "dependencies": "Conjecture 9 and the preceding unit criterion on page 3, together with the two-coordinate identification and finiteness of ZMod p.",
+      "hypotheses": "The base p is prime, so its residue ring is a finite field. There is no assumption that the quadratic algebra over that field is a field or reduced.",
+      "nonvacuity": "The prime-modulus ring has p squared elements and always has at least the identity as a unit. Its unit cardinality is a finite positive natural number.",
+      "quantifiers": "For every admitted prime p the right-hand side includes the full cardinality of the unit group over the residue field modulo that same prime.",
+      "scope_and_credit": "The reduction formula in Telveenus's conjecture contains the actual prime-modulus count. Theorem 8's displayed count is unnecessary for the target and needs care at the repeated roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e equal to one, the scaling factor is one and both groups have the same modulus p. Every higher positive e gives the specified factor for all primes, including two and three.",
+      "clause": "exact-scaling-equality",
+      "conclusion": "The statement is the exact equality on page 3. Identifying the two corresponding cardinalities turns the printed conjecture into the Lean proposition in both directions. A proof or a disproof of that closed proposition would settle the registered conjecture.",
+      "definitions": "The cardinalities, exponentiation and multiplication are natural-number operations. The scaling exponent is twice the predecessor of e. Positivity makes natural subtraction here agree with integer subtraction.",
+      "dependencies": "Conjecture 9 on page 3. The sentence immediately following it explicitly assumes the conjecture for Theorem 10. The later use of Theorem 10 in Theorem 16 does not supply an independent proof.",
+      "hypotheses": "The only explicit premises are Nat.Prime p and 0 < e. The ring and unit-group identifications justify the two finite cardinalities independently of the conjecture.",
+      "nonvacuity": "The hypotheses have instances at every prime and every positive exponent, and the cardinalities are positive finite counts. For example the exponent-one cases compare the very same unit group.",
+      "quantifiers": "The entire equality is required for all primes and all positive exponents, with the same p appearing in both groups and the factor.",
+      "scope_and_credit": "A. Telveenus posed Conjecture 9. The registration preserves the article's conditional status and the exact scope. No complete fixed upstream Lean solution has been supplied.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "400272702c4949d2aec9309260181b9d079f105bbf15064ffe4e099dbf40b2d1",
+  "repository": "lean4human/L4H-20261218-142727-AA89-TQuaternionUnitCountsOverPrimePowerResidueRings",
+  "reviewer_operation": "site-review-nN4HhUH1m9W9-_FTtSMTnBDHbqh1J_K3yaEvSbJWKUQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README.md and Target.lean have respectively the supplied SHA-256 values b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf and bf6405c9ec6105ad7e07824e81d76763fa968534a634e1bea440fcac6341567b. The context identifies AA89 revision 3 and sourceRevision 29fa5586b7992736bff2fb07997c5cfc298c4057, with the same target digest and awaiting_review state. The supplied paper text is byte-for-byte the layout extraction of the supplied PDF. Page 1 gives A. Telveenus and the v2 date of 11 August 2026. Page 3 says 'Conjecture 9. Let p be a prime and e > 0 be an integer.' and states the displayed unit-count equality. The ring definition and unit criterion are immediately before Proposition 7. The text after the conjecture says 'Assuming that the above conjecture is true. Then we will have the following theorem.' Thus Theorem 10 is conditional, including its subsequent applications. The two-coordinate correspondence and norm criterion cover every element including at the repeated-root primes. All hypotheses and the two true finite unit-group cardinalities, the factor, and the equality occur in the target. Each direction of the correspondence follows by the unit bijections induced by the ring isomorphisms for the two moduli. The positive-exponent premise gives the same subtraction in the scaling exponent as the paper. The corrected-content.json matches the frozen README's English and Chinese title, statement, assumptions, source, attribution locator and prior credit, and its leanStatement equals the frozen Target.lean. The English and Chinese source fields and reference citations use the paper title with the modulus written in words. Both locate Section 2, page 3, Conjecture 9, and the reference locators identify the ring definition before Proposition 7. The sole reference specifies the correct version, PDF page, author, date, origin proposer A. Telveenus and sourceYear 2026, with role original-conjecture. The subject is ring theory, source classification research paper, form conjecture and registration kind open-question. The bilingual value statements correctly identify the repeated-root primes. The decoded statement and assumption formulas in both languages all parse with KaTeX 0.19.1, the exact archive version and integrity recorded in web/package-lock.json. The two small-prime counts from the norm criterion show why using the Theorem 8 displayed count formula at repeated roots would change the question. The frozen target instead counts all actual Units. The source review concerns the conjecture and its provenance. No fixed upstream proof or disproof has been supplied and this review does not certify a Lean solution.",
+  "source_digest": "b39930dfc524c78fb95760a9637e2e8953b6b7343490534fbbf213f85dc109bf",
+  "target_id": "proposition"
+}
